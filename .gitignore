@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+app-release/
+out/
+*.log
+.DS_Store
+.vite/
+*.local
+.idea/
+.vscode/

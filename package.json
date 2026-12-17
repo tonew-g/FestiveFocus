@@ -1,0 +1,76 @@
+{
+  "name": "festive-focus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Festive Focus - Festival Pomodoro and Todo Desktop App",
+  "main": "electron/main.cjs",
+  "author": "Festive Focus",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "dev:app": "concurrently -k -n WEB,ELECTRON -c green,cyan \"vite\" \"wait-on tcp:127.0.0.1:5173 && electron .\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "dist": "vite build && electron-builder --win --x64",
+    "dist:dir": "vite build && electron-builder --win --x64 --dir"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.festivefocus.desktop",
+    "productName": "Festive Focus",
+    "copyright": "Copyright © 2026 Festive Focus",
+    "directories": {
+      "output": "app-release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "FestiveFocus-${version}-win.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Festive Focus",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "FestiveFocus-Portable-${version}.${ext}"
+    },
+    "compression": "maximum"
+  }
+}
